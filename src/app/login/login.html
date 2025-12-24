@@ -1,0 +1,19 @@
+<div class="login-box">
+  <h2>Log in to Muc </h2>
+
+
+  <input
+    placeholder="Username"
+    [(ngModel)]="username"
+  >
+
+  <input
+    type="password"
+    placeholder="ID"
+    [(ngModel)]="password"
+  >
+
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <button (click)="login()">Login</button>
+</div>

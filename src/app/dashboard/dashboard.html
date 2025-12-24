@@ -1,0 +1,31 @@
+<app-navbar></app-navbar>
+
+<div class="dashboard">
+  <h2>Welcome, {{ username }}!</h2>
+  <p> Dashboard</p>
+
+  <div class="stats">
+    <div class="stat-card">
+      <h3>GPA</h3>
+      <p>{{ gpa }}</p>
+    </div>
+  </div>
+
+  <div class="actions">
+    <!-- Clickable cards -->
+    <a class="action-card" routerLink="/courses">View Courses</a>
+    <a class="action-card" routerLink="/profile">View Profile</a>
+  </div>
+
+  <h3>Registered Courses</h3>
+  <div *ngIf="registeredCourses.length === 0">
+    <p>No courses registered yet.</p>
+  </div>
+  <div *ngFor="let course of registeredCourses" class="course-card">
+    <h4>{{ course.name }}</h4>
+    <ul *ngIf="course.tasks.length > 0">
+      <li *ngFor="let task of course.tasks">{{ task }}</li>
+    </ul>
+    <p *ngIf="course.tasks.length === 0">No tasks yet</p>
+  </div>
+</div>

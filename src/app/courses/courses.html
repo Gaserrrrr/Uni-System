@@ -1,0 +1,39 @@
+<app-navbar></app-navbar>
+
+<div class="courses">
+  <h2>Course Registration</h2>
+
+  <p>GPA: {{ gpa }} | Max Courses: {{ maxCourses }}</p>
+  <p>Remaining slots: {{ maxCourses - selectedCourses.length }}</p>
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <!-- Course selection -->
+  <div *ngIf="!submitted">
+    <h3>Available Courses</h3>
+    <ul>
+      <li *ngFor="let course of availableCourses">
+        <label>
+          <input type="checkbox" 
+                 [checked]="selectedCourses.includes(course)"
+                 [disabled]="!selectedCourses.includes(course) && selectedCourses.length >= maxCourses"
+                 (change)="toggleSelection(course)">
+          {{ course }}
+        </label>
+      </li>
+    </ul>
+    <button (click)="submitSemester()">Submit Semester</button>
+  </div>
+
+  <!-- Display registered courses as clickable folders/cards -->
+  <div *ngIf="submitted">
+    <h3>Registered Courses for this Semester</h3>
+    <div class="course-cards">
+      <div class="course-card" *ngFor="let c of registeredCourses" (click)="openCourse(c)">
+        {{ c || 'Empty Course Slot' }}
+      </div>
+    </div>
+
+    <!-- Optional: edit registration -->
+    <button (click)="resetSemester()">Edit Registration</button>
+  </div>
+</div>
